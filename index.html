@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>كشف الحضور والورديات الموحد</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+  </head>
+  <body>
+    <header class="no-print">
+      <h1>نظام ادارة اعمال التصاريح</h1>
+      <div class="controls">
+        <input type="text" id="empName" placeholder="اسم الموظف الجديد..." />
+        <button onclick="addEmployee()">إضافة موظف +</button>
+        <button class="print-btn" onclick="window.print()">
+          طباعة الكشف 🖨️
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="print-header">
+        <h2>كشف الحضور وتوزيع الفترات الأسبوعي</h2>
+        <p id="printDate"></p>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">الموظف</th>
+              <th colspan="7">أيام الأسبوع (الفترة | الحالة)</th>
+            </tr>
+            <tr>
+              <th>السبت</th>
+              <th>الأحد</th>
+              <th>الاثنين</th>
+              <th>الثلاثاء</th>
+              <th>الأربعاء</th>
+              <th>الخميس</th>
+              <th>الجمعة</th>
+            </tr>
+          </thead>
+          <tbody id="mainBody"></tbody>
+        </table>
+      </div>
+    </main>
+    <main>
+      <div class="print-header">
+        <h2>تقرير الحضور والانصراف والورديات</h2>
+        <p id="printDate"></p>
+      </div>
+
+      <div class="table-container"></div>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
